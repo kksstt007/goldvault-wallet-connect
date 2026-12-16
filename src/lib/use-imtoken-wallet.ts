@@ -9,8 +9,8 @@ export type WalletStatus =
   | "connecting"
   | "connected";
 
-// Remembers that the user chose to connect, so a reload inside imToken restores it,
-// while a user-initiated disconnect stays disconnected.
+// Remembers that the user chose to connect, so coming back to the site inside imToken
+// restores the connection without asking again.
 const SESSION_KEY = "goldvault.wallet.connected";
 
 function readableError(err: unknown): string {
@@ -97,9 +97,6 @@ export function useImTokenWallet() {
     setError(null);
     setStatus("connecting");
     try {
-      // If imToken had already authorised this site but the user disconnected here,
-      // reset the adapter so connect() runs the full flow again.
-      if (adapter.connected) await adapter.disconnect();
       window.localStorage.setItem(SESSION_KEY, "1");
       await adapter.connect();
       const addr = adapter.address;
@@ -114,15 +111,6 @@ export function useImTokenWallet() {
     }
   }, [loadNetwork]);
 
-  const disconnect = useCallback(async () => {
-    window.localStorage.removeItem(SESSION_KEY);
-    const adapter = adapterRef.current;
-    setAddress(null);
-    setNetwork(null);
-    setStatus("ready");
-    if (adapter?.connected) await adapter.disconnect();
-  }, []);
-
   const openInImToken = useCallback(async () => {
     const { openImTokenApp } = await import("@tronweb3/tronwallet-adapter-imtoken");
     openImTokenApp();
@@ -136,7 +124,6 @@ export function useImTokenWallet() {
     error,
     isMobile,
     connect,
-    disconnect,
     openInImToken,
   };
 }

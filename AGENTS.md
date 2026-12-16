@@ -35,3 +35,5 @@ use the editor.
 - Adapter is created with `openUrlWhenWalletNotFound: false` and `openAppWithDeeplink: false`; the UI shows its own "open in imToken" guidance. Why: avoid surprise redirects on click.
 - Network rules (Mainnet-only check) live in browser-safe `src/lib/tron-network.ts` with tests in `src/test/`. Why: testable without the SDK.
 - Single dark theme: brand palette tokens in `src/styles.css` `:root`, `<html class="dark">`. Why: brand is navy/gold only.
+- Wallet state is one `WalletProvider` in `__root.tsx`, read with `useWallet()` from `src/lib/wallet-context.tsx`; never call `useImTokenWallet` in a page. Why: one adapter instance must survive page changes.
+- Every page renders inside `AppShell`, which shows the connect screen instead of the page (and hides navigation) until the wallet is connected. Why: nothing is usable without a wallet.
