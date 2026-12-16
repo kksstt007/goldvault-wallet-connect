@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Wallet: TRON via `@tronweb3/tronwallet-adapter-imtoken` only, wrapped in `src/lib/use-imtoken-wallet.ts`; no WalletConnect/Reown/QR. Why: product requires imToken's native injected wallet.
+- The adapter SDK is loaded with dynamic `import()` inside effects/handlers, never statically from a route. Why: it reads `window` and would break SSR.
+- Adapter is created with `openUrlWhenWalletNotFound: false` and `openAppWithDeeplink: false`; the UI shows its own "open in imToken" guidance. Why: avoid surprise redirects on click.
+- Network rules (Mainnet-only check) live in browser-safe `src/lib/tron-network.ts` with tests in `src/test/`. Why: testable without the SDK.
+- Single dark theme: brand palette tokens in `src/styles.css` `:root`, `<html class="dark">`. Why: brand is navy/gold only.
