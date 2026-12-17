@@ -65,6 +65,9 @@
   --color-success: var(--success);
   --color-success-foreground: var(--success-foreground);
   --color-gold-line: var(--gold-line);
+  --color-gold-bright: var(--gold-bright);
+  --color-gold-deep: var(--gold-deep);
+  --color-ink: var(--ink);
   --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Cormorant Garamond", ui-serif, Georgia, serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
@@ -106,6 +109,12 @@
   --border: oklch(0.3 0.02 258);
   --gold-line: oklch(0.766 0.135 88 / 35%);
   --input: oklch(0.3 0.02 258);
+  --gold-bright: oklch(0.88 0.13 92);      /* highlight gold */
+  --gold-deep: oklch(0.62 0.12 80);        /* shaded gold */
+  --ink: oklch(0.14 0.02 258);             /* near-black panel */
+  --gradient-gold: linear-gradient(160deg, var(--gold-bright), var(--gold) 45%, var(--gold-deep));
+  --gradient-panel: linear-gradient(180deg, oklch(0.2 0.02 258), var(--ink));
+  --shadow-gold: 0 6px 20px -8px oklch(0.766 0.135 88 / 55%);
   --ring: var(--gold);
   --chart-1: var(--gold);
   --chart-2: var(--success);
@@ -134,4 +143,16 @@
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
   }
+}
+
+@utility bg-gold-gradient {
+  background-image: var(--gradient-gold);
+}
+
+@utility bg-panel-gradient {
+  background-image: var(--gradient-panel);
+}
+
+@utility shadow-gold {
+  box-shadow: var(--shadow-gold);
 }
