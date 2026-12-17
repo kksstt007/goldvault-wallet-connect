@@ -20,7 +20,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   return (
     <div className={`flex min-h-dvh flex-col ${connected ? "pb-[4.5rem]" : ""}`}>
       <header className="border-b border-border">
-        <div className="mx-auto grid max-w-5xl grid-cols-[minmax(0,1fr)_auto] items-center gap-3 px-5 py-4">
+        <div className="mx-auto grid max-w-5xl grid-cols-[minmax(0,1fr)_auto] items-center gap-3 px-5 py-3">
           <GoldVaultLogo />
           <span className="inline-flex items-center gap-2 rounded-full border border-gold-line px-3 py-1.5 text-xs font-semibold text-foreground">
             <span className="size-2 rounded-full bg-success" aria-hidden="true" />
