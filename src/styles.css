@@ -68,6 +68,10 @@
   --color-gold-bright: var(--gold-bright);
   --color-gold-deep: var(--gold-deep);
   --color-ink: var(--ink);
+  --color-coin-usdt: var(--coin-usdt);
+  --color-coin-trx: var(--coin-trx);
+  --color-coin-btc: var(--coin-btc);
+  --color-coin-eth: var(--coin-eth);
   --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Cormorant Garamond", ui-serif, Georgia, serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
@@ -112,6 +116,10 @@
   --gold-bright: oklch(0.88 0.13 92);      /* highlight gold */
   --gold-deep: oklch(0.62 0.12 80);        /* shaded gold */
   --ink: oklch(0.14 0.02 258);             /* near-black panel */
+  --coin-usdt: oklch(0.64 0.12 168);       /* coin badge colours */
+  --coin-trx: oklch(0.58 0.21 25);
+  --coin-btc: oklch(0.74 0.16 62);
+  --coin-eth: oklch(0.6 0.15 275);
   --gradient-gold: linear-gradient(160deg, var(--gold-bright), var(--gold) 45%, var(--gold-deep));
   --gradient-panel: linear-gradient(180deg, oklch(0.2 0.02 258), var(--ink));
   --shadow-gold: 0 6px 20px -8px oklch(0.766 0.135 88 / 55%);
@@ -155,4 +163,8 @@
 
 @utility shadow-gold {
   box-shadow: var(--shadow-gold);
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
 }
